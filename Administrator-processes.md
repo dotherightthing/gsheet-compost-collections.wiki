@@ -2,13 +2,7 @@ This page is for the owner/developer of the web app.
 
 ## You will need
 
-* The following domain-specific information from your organisation's internal documentation:
-   1. The web address (URL) of the APPS SCRIPT PROJECT
-   2. The web address (URL) of the STABLE APP
-   3. The web address (URL) of the DEV APP
-   4. The web address (URL) of the MASTER SPREADSHEET
-   5. The web address (URL) of the TEST SPREADSHEET (optional)
-   6. The web address (URL) of the GCP PROJECT
+* Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
 
 ## A. Set up the project hosting
 
