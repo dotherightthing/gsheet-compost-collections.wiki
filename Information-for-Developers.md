@@ -4,18 +4,18 @@ This page is for the owner/developer of the web app.
 
 * Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
 
-## A. Set up the project hosting
-
-Application files are stored in this *Github* repository and hosted in *Google Apps Script*.
+## Setup process
 
 ### Create an Apps Script project
+
+Application files are stored in this *Github* repository and hosted in *Google Apps Script*.
 
 1. <https://script.google.com/> > *Start scripting* > Log in
 2. <https://script.google.com/> > *New project* > *Untitled project* > type *Gsheet Search*
 3. *Project Settings* (cog icon) > *Show "appsscript.json" manifest file in editor*
 4. *Project Settings* (cog icon) > *Script ID* > *Copy* (this is the same ID as shown in the URL i.e. `https://script.google.com/home/projects/{ID}`)
 
-## B. Configure development environment
+### Configure development environment
 
 #### Online development
 
