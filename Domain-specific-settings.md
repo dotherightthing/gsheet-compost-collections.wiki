@@ -10,8 +10,8 @@ To understand what the various terms mean for you, please consult your organisat
 
 1. The APP NAME
 2. The web address (URL) of the APPS SCRIPT PROJECT
-3. The web address (URL) of the STABLE APP
-4. The web address (URL) of the DEV APP
-5. The web address (URL) of the MASTER SPREADSHEET
-6. The web address (URL) of the TEST SPREADSHEET
-7. The web address (URL) of the GCP PROJECT
+3. The web address (URL) of the GCP PROJECT
+4. The web address (URL) of the STABLE APP
+5. The web address (URL) of the DEV APP
+6. The web address (URL) of the MASTER SPREADSHEET
+7. The web address (URL) of the TEST SPREADSHEET
