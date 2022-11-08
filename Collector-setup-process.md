@@ -6,13 +6,7 @@ This page is for those people doing the collections.
 * An internet connection (data)
 * A *Google* account with an `@gmail.com` email address ([create a free account](https://accounts.google.com/signup))
 * The *Google Maps* app (to view collection addresses from the app)
-* The following domain-specific information from your organisation's internal documentation:
-   1. The APP NAME
-   2. The web address (URL) of the STABLE APP
-   3. The web address (URL) of the DEV APP (optional)
-   4. The web address (URL) of the MASTER SPREADSHEET
-   5. The web address (URL) of the TEST SPREADSHEET (optional)
-   6. The name of the HIRE LOCATION where additional collection vehicles are collected from
+* Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
 
 ## Setup process
 
