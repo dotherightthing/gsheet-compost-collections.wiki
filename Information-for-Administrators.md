@@ -22,7 +22,7 @@ Note:
 
 ### 2a. Spreadsheet users - share the APPS SCRIPT PROJECT, which is linked to the spreadsheet as a code library
 
-1. Open the STABLE APP
+1. Open the APPS SCRIPT PROJECT
 2. *Share this project with others > Add people and groups > [Enter email] > Editor*.
 
 Note:
