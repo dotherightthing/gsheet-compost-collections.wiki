@@ -63,3 +63,93 @@ npm run editor
 # doGet - tests the template generation
 # Click 'Run'
 ```
+
+#### Test
+
+##### Linting
+
+A Husky Git Hook triggers the following tasks whenever code is pushed to Github:
+
+1. linting of CSS files
+2. linting of JavaScript files
+3. rebuild of the JavaScript documentation (MANual)
+
+##### Functions
+
+Input handling is tested by running Qunit tests on the latest code (aka the TEST BUILD).
+
+Application files are stored in the APPS SCRIPT UNIT TESTS PROJECT, and in the [Gsheet Compost Collections app tests repository](https://github.com/dotherightthing/gsheet-compost-collections-app-tests). See that repository's README for more information.
+
+```sh
+# EITHER: Update the TEST BUILD then automatically open the test results page
+npm run test
+# OR: Update the TEST BUILD then manually open/refresh the test results page
+npx clasp push
+```
+
+##### Data
+
+Data manipulation can be verified by viewing the MASTER SPREADSHEET. The TEST SPREADSHEET is used during development, to prevent accidental corruption of company data.
+
+##### Sync the TEST SPREADSHEET to the MASTER SPREADSHEET
+
+**Warning:** This overwrites all data in the test sheet!
+
+1. Open the APPS SCRIPT PROJECT
+2. Open `Main.gs`
+3. Run: `krmSyncRunSheets`
+
+This overwrites the test sheet with the latest data (and formatting) from the master sheet.
+
+#### Deploy
+
+Visual and interactive testing requires viewing the web app.
+
+```sh
+# EITHER: Update the TEST BUILD then automatically open the web app
+npm run preview
+# OR: Update the TEST BUILD then manually open/refresh the web app
+npx clasp push
+```
+
+This updates and opens the latest DEV APP.
+
+This allows changes to be tested without impacting the STABLE APP.
+
+Note: In the online IDE, this *Web app URL* is accessed under *Test deployments*.
+
+#### Publish
+
+The initial deployment must be done from the IDE: *Deploy > New deployment*.
+
+Thereafter, deployments can be managed from the commandline:
+
+```sh
+# Update the STABLE BUILD
+npm run publish --krmmessage="VERSION_DESCRIPTION"
+```
+
+This updates and opens the latest STABLE APP.
+
+Then:
+
+1. Open the APPS SCRIPT PROJECT
+2. Open `appsscript.json`
+3. Change `dependencies.libraries.version` to the deployed version (integer)
+4. Save changes
+
+### Code documentation
+
+The [MAN](MAN.md)ual is generated from JSDoc comments in the sourcecode (*Local development* only).
+
+### Data integrity
+
+The good functioning of the app is dependent on the structure of the source spreadsheet being maintained.
+
+Brittleness is mitigated somewhat by referencing strings/labels rather than ranges/locations:
+
+* Column headers - Row and column containing header strings
+* Named ranges
+* Run range - e.g. Row containing "MT VIC RUN", down to the row containing "MT COOK RUN"
+* etc
+
