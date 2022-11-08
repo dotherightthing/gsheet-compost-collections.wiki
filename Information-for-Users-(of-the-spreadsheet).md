@@ -117,3 +117,7 @@ If you are unsure whether a known issue has been resolved yet, you can check the
 ### 4. Be aware of any changes to the spreadsheet
 
 Ask the developer(s) if they have made any changes recently.
+
+### 5. Make the developer aware of any changes to the spreadsheet
+
+Tell the developer(s) if you have made any changes recently, as these could break the app.
