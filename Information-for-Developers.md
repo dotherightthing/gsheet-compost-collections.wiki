@@ -15,6 +15,16 @@ Application files are stored in this *Github* repository and hosted in *Google A
 3. *Project Settings* (cog icon) > *Show "appsscript.json" manifest file in editor*
 4. *Project Settings* (cog icon) > *Script ID* > *Copy* (this is the same ID as shown in the URL i.e. `https://script.google.com/home/projects/{ID}`)
 
+### Link the spreadsheets
+
+1. Extract the spreadsheet ID from the URL of the MASTER SPREADSHEET: `https://docs.google.com/spreadsheets/d/{SPREADSHEET ID}/edit#gid=`
+2. Extract the spreadsheet ID from the URL of the TEST SPREADSHEET: `https://docs.google.com/spreadsheets/d/{SPREADSHEET ID}/edit#gid=`
+3. Copy and paste these into the `spreadsheetIds` object in `Main.js`
+
+### TODO: scriptIds
+
+### TODO: deploymentIds
+
 ### Configure development environment
 
 #### Online development
