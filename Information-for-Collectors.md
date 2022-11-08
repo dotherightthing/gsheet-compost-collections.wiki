@@ -87,7 +87,7 @@ Click *Go* to load the selected run(s)
 8. Click the tick icon again if you need to change to a different option
 9. Continue on to the next collection
 
-##### Questions?
+#### 5. Questions?
 
 1. If you have a problem with the app or can think of a new feature that it needs, click the “Feedback” link at the bottom of the app to send the app developer(s) an email
 2. If you get stuck click the *Help* link in the footer
