@@ -91,7 +91,7 @@ npx clasp push
 
 Data manipulation can be verified by viewing the MASTER SPREADSHEET. The TEST SPREADSHEET is used during development, to prevent accidental corruption of company data.
 
-##### Sync the TEST SPREADSHEET to the MASTER SPREADSHEET
+##### Sync the TEST and MASTER SPREADSHEETs
 
 **Warning:** This overwrites all data in the test sheet!
 
