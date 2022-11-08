@@ -1,4 +1,4 @@
-This page is for everybody.
+This page is for everyone.
 
 ## Understanding what the placeholders mean for your organisation
 
