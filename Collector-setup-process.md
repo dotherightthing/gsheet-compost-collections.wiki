@@ -12,6 +12,7 @@ This page is for those people doing the collections.
    3. The web address (URL) of the DEV APP (optional)
    4. The web address (URL) of the MASTER SPREADSHEET
    5. The web address (URL) of the TEST SPREADSHEET (optional)
+   6. The name of the HIRE LOCATION where additional collection vehicles are collected from
 
 ## Setup process
 
