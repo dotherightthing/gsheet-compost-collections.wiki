@@ -1,4 +1,4 @@
-This page is for those people doing the collections.
+This page is for the people doing the collections.
 
 ## You will need
 
