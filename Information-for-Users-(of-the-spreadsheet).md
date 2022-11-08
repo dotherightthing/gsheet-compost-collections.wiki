@@ -77,7 +77,7 @@ After making edits, open *Data > Named ranges* and hover over each named range t
 
 ##### Date (e.g. *Mar 9*)
 
-Drop-down options are pulled from the *Run Variables* sheet. The drop-downs are generated from a script inside the APPS SCRIPT project.
+Drop-down options are pulled from the *Run Variables* sheet. The drop-downs are generated from a script inside the APPS SCRIPT PROJECT.
 
 When a cell is edited in the *Quantity* or *Container* columns, the script automatically updates the non-hidden date drop-downs in that row. This process takes a few seconds and the dropdown must be closed and reopened to show the changes.
 
