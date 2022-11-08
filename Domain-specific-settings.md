@@ -13,5 +13,5 @@ To understand what the various terms mean for you, please consult your organisat
 3. The web address (URL) of the STABLE APP
 4. The web address (URL) of the DEV APP
 5. The web address (URL) of the MASTER SPREADSHEET
-6. The web address (URL) of the TEST SPREADSHEET (optional)
+6. The web address (URL) of the TEST SPREADSHEET
 7. The web address (URL) of the GCP PROJECT
