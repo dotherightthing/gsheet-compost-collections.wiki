@@ -8,10 +8,10 @@ This page is for those people doing the collections.
 * The *Google Maps* app (to view collection addresses from the app)
 * The following domain-specific information from your organisation's internal documentation:
    1. The APP NAME
-   2. The web address (URL) of the *STABLE APP*
-   3. The web address (URL) of the *DEV APP* (optional)
-   4. The web address (URL) of the *MASTER SPREADSHEET*
-   5. The web address (URL) of the *TEST SPREADSHEET* (optional)
+   2. The web address (URL) of the STABLE APP
+   3. The web address (URL) of the DEV APP (optional)
+   4. The web address (URL) of the MASTER SPREADSHEET
+   5. The web address (URL) of the TEST SPREADSHEET (optional)
 
 ## Setup process
 
