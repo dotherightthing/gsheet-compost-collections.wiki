@@ -4,7 +4,7 @@ This page is for those people doing the collections.
 
 * A smartphone (Apple or Android)
 * An internet connection (data)
-* A *Google* account with an `@gmail.com` email address ([create a free account](https://accounts.google.com/signup))
+* A *Google* account with a `@gmail.com` email address ([create a free account](https://accounts.google.com/signup))
 * The *Google Maps* app (to view collection addresses from the app)
 * Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
 
