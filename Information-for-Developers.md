@@ -3,8 +3,8 @@ This page is for the owner/developer of the web app.
 ## You will need
 
 * A Github account ([create a free account](https://github.com/join)) with a username
-* Read and write access to the APP REPOSITORY, UNIT TESTS REPOSITORY and SPREADSHEET REPOSITORY
 * Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
+* Read and write access to the APP REPOSITORY, UNIT TESTS REPOSITORY and SPREADSHEET REPOSITORY
 
 ## Setup process
 
