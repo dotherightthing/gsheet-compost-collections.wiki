@@ -81,9 +81,9 @@ Drop-down options are pulled from the *Run Variables* sheet. The drop-downs are 
 
 When a cell is edited in the *Quantity* or *Container* columns, the script automatically updates the non-hidden date drop-downs in that row. This process takes a few seconds and the dropdown must be closed and reopened to show the changes.
 
-If the *Container* type is changed, for example if changing from 3 Buckets to 1 Tub, then existing drop-down selections will appear with a red triangle next to them. This indicates that the previously selected options do not exist in the updated drop-down menu. If a collector loads the associated date in the STABLE or DEV APP, the app will break. Other dates will continue to work as expected.
+If the *Container* type is changed, for example if changing from *3 Buckets* to *1 Tub*, then existing drop-down selections will appear with a red triangle next to them. This indicates that the previously selected options do not exist in the updated drop-down menu. If a collector loads the associated date in the STABLE or DEV APP, the app will break. Other dates will continue to work as expected.
 
-Drop-down options are set in the Run Variables sheet. The text and background colours are also reflected in the run sheets, and in the mobile app.
+Drop-down options are set in the *Run Variables* sheet. The selected text and background colours are also reflected in the run sheets, and in the mobile app.
 
 ##### Update drop-downs
 
