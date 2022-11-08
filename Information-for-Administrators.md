@@ -1,4 +1,4 @@
-This page is for the developer tasked with managing user access.
+This page is for the person tasked with managing user access to the app.
 
 ## You will need
 
