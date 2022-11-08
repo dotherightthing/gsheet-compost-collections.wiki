@@ -15,7 +15,7 @@ This page is mainly for the people doing the collections.
 1. Locate the app owner/developer's email address in the MASTER SPREADSHEET: `Run Variables` > `NRDeveloperUserEmails`
 2. Email the app owner/developer, requesting access to the STABLE APP and providing your `@gmail.com` email address
 3. The app owner/developer will add you to the MASTER SPREADSHEET as an *Editor*
-4. The app owner/developer will add you to the associated *Apps Script* project as an *Editor*
+4. The app owner/developer will add you to the associated APPS SCRIPT PROJECT as an *Editor*
 
 Note: The app previously read/wrote data from/to the TEST SPREADSHEET - this is no longer the case.
 
