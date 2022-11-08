@@ -1,5 +1,5 @@
 Welcome to the wiki for the Gsheet Compost Collections (GCC) app.
 
-Select a page from the menu.
+Please select a page from the menu.
 
-Click *Wiki* to return to this homepage.
+You can click *Wiki* to return to this homepage.
