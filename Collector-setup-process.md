@@ -41,3 +41,7 @@ Running the app full-screen allows you to see more collections before you need t
 5. Close the web browser
 6. Locate the shortcut on your home screen and tap it again
 7. The app will now be full-screen
+
+### 3. Familiarise yourself with the app
+
+Please read [How to use the app](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/How-to-use-the-app).
