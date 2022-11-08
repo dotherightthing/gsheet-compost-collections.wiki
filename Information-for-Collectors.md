@@ -21,7 +21,7 @@ Note: The app previously read/wrote data from/to the TEST SPREADSHEET - this is 
 
 ### 2. Open the app for the first time
 
-#### 1: Give the app access to the spreadsheet
+#### A. Give the app access to the spreadsheet
 
 1. On your smartphone, open your usual web browser and load the STABLE APP
 2. Sign in with your Google Account
@@ -30,7 +30,7 @@ Note: The app previously read/wrote data from/to the TEST SPREADSHEET - this is 
 5. Click *Continue*, as *Google hasn’t verified this app* - because it is still under development
 6. Click *Allow* for *APP NAME wants to access your Google Account*
 
-#### 2: Run the app full-screen
+#### B. Run the app full-screen
 
 Running the app full-screen allows you to see more collections before you need to scroll.
 
