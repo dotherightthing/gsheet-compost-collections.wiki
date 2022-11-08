@@ -34,3 +34,15 @@ Note: The app previously read/wrote data from/to the TEST SPREADSHEET - this is 
 4. Choose your email account to *continue to APP NAME*
 5. Click *Continue*, as *Google hasn’t verified this app* - because it is still under development
 6. Click *Allow* for *APP NAME wants to access your Google Account*
+
+#### Step 2: Run the app full-screen
+
+Running the app full-screen allows you to see more collections before you need to scroll.
+
+1. Apple (Safari): Tap *Share icon > Add to Home Screen*. If this menu option doesn’t appear, you may need to click the Safari icon in the bottom right hand corner of the screen to open Safari-proper.
+2. Android (Chrome): Tap *3 vertical dots icon > Add to Home screen*
+3. Locate the shortcut on your home screen and tap it
+4. Sign in with your Google Account
+5. Close the web browser
+6. Locate the shortcut on your home screen and tap it again
+7. The app will now be full-screen
