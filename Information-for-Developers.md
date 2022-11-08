@@ -15,6 +15,10 @@ Application files are stored in this *Github* repository and hosted in *Google A
 3. *Project Settings* (cog icon) > *Show "appsscript.json" manifest file in editor*
 4. *Project Settings* (cog icon) > *Script ID* > *Copy* (this is the same ID as shown in the URL i.e. `https://script.google.com/home/projects/{ID}`)
 
+The web app reads and writes from a Google Sheet. Google Apps Script offers the choice of a 'container-bound' (spreadsheet linked) or 'standalone' project.
+
+After initially being developed as 'container-bound', this script has been redeployed as a 'standalone' project. This aims to ensure that integration and testing yields  predictable results across both the original and cloned/test spreadsheets.
+
 ### Link the spreadsheets
 
 1. Extract the spreadsheet ID from the URL of the MASTER SPREADSHEET: `https://docs.google.com/spreadsheets/d/{SPREADSHEET ID}/edit#gid=`
