@@ -61,6 +61,8 @@ npx clasp login
 
 Get the latest code from the server, to capture changes from any developers not using the Github repo.
 
+Note: You will need to manually copy the internals of `src/Htmlified` files to the corresponding originals in `src/Classes`.
+
 ```sh
 npx clasp pull
 ```
