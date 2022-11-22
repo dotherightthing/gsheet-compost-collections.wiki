@@ -46,3 +46,12 @@ Add a test user:
 1. Open the script's parent GCP PROJECT
 2. *OAuth user cap > Test users > + ADD USERS*
 3. This user is now allowed to access the STABLE version. The DEV version will show a prompt to 'Request access'.
+
+### 2c. Add an Administrator to the GCP PROJECT (during development)
+
+This will allow the added person to add other test users.
+
+1. Go to the GCP IAM ADMIN
+2. Grant Access
+3. Add principal > Enter user's email
+4. Select a role > Editor > Save
