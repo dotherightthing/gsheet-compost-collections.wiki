@@ -22,13 +22,18 @@ Note:
 
 ### 2a. Spreadsheet users - share the APPS SCRIPT PROJECT, which is linked to the spreadsheet as a code library
 
+Anyone can access the app via the STABLE APP link (the deployed version of the app).
+
+The steps below are only necessary if:
+
+* the user needs to be able to test the DEV (head) version of the app (role: *Viewer*), or
+* the user needs to edit the app (role: *Editor*) or deploy changes (*Deploy* menu), or
+* the user needs to be able to assign other editors to the app (role: *Editor*)
+
+Steps:
+
 1. Open the APPS SCRIPT PROJECT
 2. *Share this project with others > Add people and groups > [Enter email] > Editor*.
-
-Note:
-
-* *Viewer* access only provides access to the STABLE (deployed) version of the app
-* *Editor* also provides access to the *Deploy* menu and in turn the DEV (head) version of the app.
 
 ### 2b. App users - share the GCP PROJECT (during development)
 
