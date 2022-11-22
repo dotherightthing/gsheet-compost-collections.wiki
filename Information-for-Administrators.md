@@ -7,7 +7,7 @@ This page is for the person tasked with managing user access to the app.
 
 ## A) Provide access to another Administrator
 
-This will give the added person permission to add test users to the project while it is under development.
+This will give the added person permission to add Test users to the project (during development).
 
 1. Go to the GCP IAM ADMIN
 2. Grant Access
