@@ -5,7 +5,7 @@ This page is for the person tasked with managing user access to the app.
 * Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
 * A `@gmail.com` email address for each user you wish to add
 
-## Provide access to another Administrator
+## A) Provide access to another Administrator
 
 This will give the added person permission to add test users to the project while it is under development.
 
@@ -14,7 +14,7 @@ This will give the added person permission to add test users to the project whil
 3. Add principal > Enter user's email
 4. Select a role > Editor > Save
 
-## Provide access to a User (of the mobile app or the spreadsheet)
+## B) Provide access to a User (of the mobile app or the spreadsheet)
 
 ### 1. Provide edit access to the MASTER SPREADSHEET
 
@@ -49,7 +49,7 @@ If a user needs to be able to test new and undeployed app code, they will need a
 1. Open the APPS SCRIPT PROJECT
 2. *Share this project with others > Add people and groups > [Enter email] > Viewer*.
 
-## Provide access to a developer
+## C) Provide access to a developer
 
 ### Share the APPS SCRIPT PROJECT with a developer
 
