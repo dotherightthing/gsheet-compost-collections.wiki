@@ -40,7 +40,7 @@ However - **during development, the app has a status of *testing* rather than *i
 
 Add a Test user:
 
-1. Open the script's parent GCP PROJECT (GCP stands for Google Cloud Platform)
+1. Open the script's parent GCP PROJECT (GCP stands for [Google Cloud](https://developers.google.com/apps-script/guides/cloud-platform-projects) Platform)
 2. *OAuth user cap > Test users > + ADD USERS*
 3. This user is now allowed to access the STABLE version. The DEV version will show a prompt to 'Request access'.
 
