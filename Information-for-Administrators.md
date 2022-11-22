@@ -18,7 +18,7 @@ This will give the added person permission to add Test users to the project (dur
 
 ## B) Provide access to a User (of the mobile app or the spreadsheet)
 
-### 1. Provide edit access to the MASTER SPREADSHEET
+### 1. Grant edit access to the MASTER SPREADSHEET
 
 1. Open the MASTER SPREADSHEET
 2. *Share > Add people and groups > [Enter email] > Editor*
