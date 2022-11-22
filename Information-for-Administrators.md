@@ -47,9 +47,9 @@ Add a test user:
 2. *OAuth user cap > Test users > + ADD USERS*
 3. This user is now allowed to access the STABLE version. The DEV version will show a prompt to 'Request access'.
 
-### 2c. Add an Administrator to the GCP PROJECT (during development)
+## Provide access to another administrator
 
-This will allow the added person to add other test users.
+This will allow the added person to add test users to the project while it is under development.
 
 1. Go to the GCP IAM ADMIN
 2. Grant Access
