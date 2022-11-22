@@ -7,6 +7,8 @@ This page is for the person tasked with managing user access to the app.
 
 ## A) Provide access to another Administrator
 
+### 1. Share the project's GCP IAM ADMIN
+
 This will give the added person permission to add Test users to the project (during development).
 
 1. Go to the GCP IAM ADMIN
@@ -42,7 +44,7 @@ Add a Test user:
 2. *OAuth user cap > Test users > + ADD USERS*
 3. This user is now allowed to access the STABLE version. The DEV version will show a prompt to 'Request access'.
 
-### 4. Share the DEV APP (optional)
+### 3. Share the DEV APP (optional)
 
 If a user needs to be able to test new and undeployed app code, they will need access to the DEV APP.
 
@@ -51,7 +53,7 @@ If a user needs to be able to test new and undeployed app code, they will need a
 
 ## C) Provide access to a developer
 
-### Share the APPS SCRIPT PROJECT with a developer
+### 1. Share the APPS SCRIPT PROJECT with a developer
 
 If a developer needs access to the *Deploy* menu, or to be able to add other Editors:
 
