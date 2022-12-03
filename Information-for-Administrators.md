@@ -34,7 +34,13 @@ Note:
 
 GCP stands for Google Cloud Platform.
 
-During development, the app has a status of *testing* rather than *in production*. While in testing, only test users may access the app.
+Part of setting up a GCP project (for use with Clasp) is selecting a *User Type*:
+
+> Internal: Only available to users within your organisation. You will not need to submit your app for verification.
+>
+> External: Available to any test user with a Google Account. Your app will start in testing mode and will only be available to users you add to the list of test users. Once your app is ready to push to production, you may need to verify your app.
+
+During development, the app has a status of *testing* rather than *in production*. If you use the *External* user type then only test users may access the app while it is in *testing*.
 
 Add a test user:
 
