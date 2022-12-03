@@ -3,8 +3,8 @@ This page is for the owner/developer of the web app.
 ## You will need
 
 * A Github account ([create a free account](https://github.com/join)) with a username
-* Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
-* Read and write access to the APP REPOSITORY, UNIT TESTS REPOSITORY and SPREADSHEET REPOSITORY
+* Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections/wiki/Domain-specific-settings)
+* Read and write access to the APP REPOSITORY and SPREADSHEET REPOSITORY
 
 ## Setup process
 
@@ -96,28 +96,15 @@ A Husky Git Hook triggers the following tasks whenever code is pushed to Github:
 
 Input handling is tested by running Qunit tests on the latest code (aka the TEST BUILD).
 
-Application files are stored in the APPS SCRIPT UNIT TESTS PROJECT, and in the [Gsheet Compost Collections app tests repository](https://github.com/dotherightthing/gsheet-compost-collections-app-tests). See that repository's README for more information.
-
 ```sh
-# EITHER: Update the TEST BUILD then automatically open the test results page
 npm run test
-# OR: Update the TEST BUILD then manually open/refresh the test results page
-npm run clasp:push
 ```
+
+Note: Testing on different data sources can be performed by using the app as a library.
 
 ##### Data
 
-Data manipulation can be verified by viewing the MASTER SPREADSHEET. The TEST SPREADSHEET is used during development, to prevent accidental corruption of company data.
-
-##### Sync the TEST and MASTER SPREADSHEETs
-
-**Warning:** This overwrites all data in the test sheet!
-
-1. Open the APPS SCRIPT PROJECT
-2. Open `Main.gs`
-3. Run: `krmSyncRunSheets`
-
-This overwrites the test sheet with the latest data (and formatting) from the master sheet.
+Data manipulation can be verified by viewing the MASTER SPREADSHEET.
 
 #### Deploy
 
@@ -171,3 +158,13 @@ Brittleness is mitigated somewhat by referencing strings/labels rather than rang
 * Run range - e.g. Row containing "MT VIC RUN", down to the row containing "MT COOK RUN"
 * etc
 
+#### Troubleshooting tips
+
+When a test fails to load, or fails to run, or fails unexpectedly, Qunit won't usually offer any useful feedback. In this case:
+
+* run `npm run test` rather than `npx clasp push` once
+* check that the tested static method doesn't access `this`
+* check that the test targets the correct testing function (i.e. that the method exists for a particular class)
+* navigate through the app and watch for load error messages
+* wait a minute then refresh the page
+* run the tests from Apps Script > Gsheet Compost Collections App tests > Editor > Code.gs - then view the Execution log

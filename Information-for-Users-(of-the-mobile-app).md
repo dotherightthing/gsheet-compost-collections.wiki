@@ -17,7 +17,7 @@ This page is mainly for the people doing the collections.
 3. The app owner/developer will add you to the MASTER SPREADSHEET as an *Editor*
 4. The app owner/developer will add you to the associated APPS SCRIPT PROJECT as an *Editor*
 
-Note: The app previously read/wrote data from/to the TEST SPREADSHEET - this is no longer the case.
+Note: The app previously read/wrote data from/to a TEST SPREADSHEET - this is no longer the case.
 
 ### 2. Open the app for the first time
 
