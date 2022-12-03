@@ -73,7 +73,7 @@ Code execution can be tested by directly calling the serverside functions contai
 
 This is a great way to get developer-friendly error messages, rather than the user-friendly ones provided in-app.
 
-Due to issue [#1](https://github.com/dotherightthing/gsheet-compost-collections-app/issues/1), this requires jumping over to the online development environment.
+Due to issue [#1](https://github.com/dotherightthing/gsheet-compost-collections/issues/1), this requires jumping over to the online development environment.
 
 ```sh
 npm run editor

@@ -2,7 +2,7 @@ This page is for the person tasked with managing user access to the app.
 
 ## You will need
 
-* Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
+* Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections/wiki/Domain-specific-settings)
 
 ## Provide access to a collector
 
