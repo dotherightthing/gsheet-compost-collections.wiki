@@ -8,28 +8,77 @@ This page is for the owner/developer of the web app.
 
 ## Setup process
 
-### Create an Apps Script project
+### A. Download the app files
+
+Clone this repository to your local machine
+
+### B. Create an Apps Script project
 
 Application files are stored in this *Github* repository and hosted in *Google Apps Script*.
 
 1. <https://script.google.com/> > *Start scripting* > Log in
-2. <https://script.google.com/> > *New project* > *Untitled project* > type *Gsheet Search*
+2. <https://script.google.com/> > *New project* > *Untitled project* > type *Gsheet Compost Collections*
 3. *Project Settings* (cog icon) > *Show "appsscript.json" manifest file in editor*
 4. *Project Settings* (cog icon) > *Script ID* > *Copy* (this is the same ID as shown in the URL i.e. `https://script.google.com/home/projects/{ID}`)
 
 The web app reads and writes from a Google Sheet. Google Apps Script offers the choice of a 'container-bound' (spreadsheet linked) or 'standalone' project.
 
-After initially being developed as 'container-bound', this script has been redeployed as a 'standalone' project. This aims to ensure that integration and testing yields  predictable results across both the original and cloned/test spreadsheets.
+This script is authored as a 'standalone' project (created at `script.google.com` rather than via `sheets.google.com`). This facilitates testing across different spreadsheets and allows the project to be reused as an Apps Script library.
 
-### Link the spreadsheets
+### C. Set up Clasp (standalone app)
 
-1. Extract the spreadsheet ID from the URL of the MASTER SPREADSHEET: `https://docs.google.com/spreadsheets/d/{SPREADSHEET ID}/edit#gid=`
-2. Extract the spreadsheet ID from the URL of the TEST SPREADSHEET: `https://docs.google.com/spreadsheets/d/{SPREADSHEET ID}/edit#gid=`
-3. Copy and paste these into the `spreadsheetIds` object in `Main.js`
+**NOTE!** This step is only necessary if you will be using the app in standalone mode (for performance reasons or so that you can edit the codebase to suit your own needs).
+Alternatively you can just use the app as a library, within your own app. In that case you will have minimal code to manage so there's little benefit in using Clasp. **TODO** add instructions for this.
 
-### TODO: scriptIds
+**TODO** `npx clasp clone <scriptId>` might also work! (see <https://developers.google.com/apps-script/guides/clasp>)
 
-### TODO: deploymentIds
+**NOTE:** it may be that none of this is necessary. I only needed to do it when `clasp push` starting failing but that was due to redundant `super()` calls in my code.
+
+1. Open `.clasp.json`
+2. Set the `scriptId` to the value copied from the *Project Settings* in step B
+3. Create a GCP project:
+   * Open <https://console.cloud.google.com/cloud-resource-manager?walkthrough_id=resource-manager--create-project> > *Create project*
+     * *Project name*: `Gsheet Compost Collections`
+     * *Project ID* (edit): `gsheet-compost-collections`
+     * Run `npx clasp setting projectId gsheet-compost-collections`
+4. Open <https://console.developers.google.com/apis/credentials/consent?project=gsheet-compost-collections> (Edit app registration: OAuth consent screen)
+   * *App information*
+     * *User Type*: `External` (or `Internal` if that suits you better, see also `Information-for-Administrators.md > App users - share the GCP PROJECT`)
+     * *Application name*: `clasp project` (**TODO**: I think this IS seen by users and should NOT reference Clasp)
+     * *User support email*: select your email from the list
+     * *App logo*: - (no logo to upload)
+   * *App domain*
+     * *Application home page*: `https://github.com/dotherightthing/gsheet-compost-collections`
+     * *Application privacy policy link*: `https://github.com/dotherightthing/gsheet-compost-collections`
+     * *Application Terms of Service link*: `https://github.com/dotherightthing/gsheet-compost-collections`
+     * *Authorised domains*: `github.com`
+   * *Developer contact information*: enter your email
+5. *Project Settings* (cog icon) > *Google Cloud Platform (GCP) Project* > *Change project* > (Enter *GCP project number*) > *Set project* (if you lose your Project number you can retrieve it from <https://console.cloud.google.com/home/dashboard?project=gsheet-compost-collections>)
+6. Open <https://console.cloud.google.com/apis/credentials?project=gsheet-compost-collections> > Create credentials > OAuth client ID
+   * *Application type*: `Desktop App`
+   * *Name*: `Gsheet Compost Collections OAuth Client`
+   * Download the JSON credentials file to the project directory as `creds.json`
+7. Run `npx clasp login` (this will log you in globally)
+8. Don't run `npx clasp login --creds creds.json`
+
+### D. Configure app
+
+1. Open `Main.js`
+2. Edit `gccAppConfig` to suit your project
+
+### E. Upload the app files to Apps Script
+
+1. `npm run clasp:push`
+2. At `? Manifest file has been updated. Do you want to push and overwrite? (y/N)` type `y` (Yes)
+
+### F. Deploy the app
+
+1. <https://script.google.com/> > Open project > Deploy > Test Deployments > Web app > Copy
+2. Paste the URL into a web browser
+3. At the prompt, click *Review permissions* > click on your account name > scroll down > click Allow
+4. If there is an error, go to <https://script.google.com/> > Open project > Executions > click on the Failed execution
+
+---
 
 ### Configure development environment
 
