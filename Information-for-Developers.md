@@ -153,7 +153,7 @@ Note: Testing on different data sources can be performed by using the app as a l
 
 ##### Data
 
-Data manipulation can be verified by viewing the MASTER SPREADSHEET.
+Data manipulation can be verified by viewing the SPREADSHEET.
 
 #### Deploy
 

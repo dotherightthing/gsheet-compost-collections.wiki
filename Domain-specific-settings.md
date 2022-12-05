@@ -14,7 +14,6 @@ To allow the same documentation to be used by everybody, a set of all-caps PLACE
 | GCP IAM ADMIN          | URL         | Add Project editors who can in turn add Test users   | Refer to your internal documentation |
 | STABLE APP             | URL         | Use the app                                          | Refer to your internal documentation |
 | DEV APP                | URL         | Test new app features                                | Refer to your internal documentation |
-| MASTER SPREADSHEET     | URL         | Edit the source data                                 | Refer to your internal documentation |
+| SPREADSHEET            | URL         | Edit the source data                                 | Refer to your internal documentation |
 | HIRE LOCATION          | URL         | Identify the pre/post run extras checkbox in the app | Refer to your internal documentation |
 | APP REPOSITORY         | URL         | Edit the app code                                    | Refer to your internal documentation |
-| SPREADSHEET REPOSITORY | URL         | Edit the spreadsheet menu code                       | Refer to your internal documentation |
