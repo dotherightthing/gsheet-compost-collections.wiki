@@ -1,3 +1,5 @@
+# Information for Users (of the spreadsheet)
+
 This page is for people who administrate the spreadsheet, or who enter data using the non-mobile version of the spreadsheet.
 
 ## You will need
@@ -11,7 +13,7 @@ This page is for people who administrate the spreadsheet, or who enter data usin
 
 ### 1. Request access
 
-1. Locate the app owner/developer's email address in the SPREADSHEET: `Run Variables` > `NRDeveloperUserEmails`
+1. Locate the `APPS SCRIPT PROJECT EDITORS` list in your organisation's internal documentation
 2. Email the app owner/developer, requesting access to the STABLE APP and providing your `@gmail.com` email address
 3. The app owner/developer will add you to the SPREADSHEET as an *Editor*
 4. The app owner/developer will add you to the associated APPS SCRIPT PROJECT as an *Editor*
@@ -22,7 +24,7 @@ The spreadsheet uses some app functionality, so spreadsheet users need access to
 
 You can test whether you have sufficient access by opening the following menu item:
 
-* App Help > APP NAME app > Version History
+* *GCC Help > View Version History*
 
 A popup/dialog should open immediately. If no popup opens, something is wrong - i.e. you have not completed the 2 steps below.
 
@@ -62,41 +64,41 @@ For example, a collector collecting the hire bike must also collect one or two t
 
 Check-boxes are added in the same way as drop-down menus:
 
-* *App Help > Inputs (checkboxes and dropdowns) > Refresh date inputs*
+* *GCC Help > Edit Named Ranges > Regenerate date inputs (checkboxes and dropdowns)*
 
 #### Drop-down menus
 
-Drop-down menus are used in place of 'free text' fields. This ensures that the data flowing into the app does not unintentionally break it. 
+Drop-down menus are used in place of 'free text' fields. This ensures that the data flowing into the app does not unintentionally break it.
 
 Drop-downs can also be more user friendly than using the keyboard, especially on a smartphone.
 
 ##### Container
 
-Drop-down options are pulled from the *Run Variables* sheet. If a new container type becomes available, edit this sheet to add an item to both `NRContainerTypes` and `NRContainerCapacities`.
+Drop-down options are pulled from the *GCC Variables* sheet. If a new container type becomes available, edit this sheet to add an item to both `NRContainerTypes` and `NRContainerCapacities`.
 
 After making edits, open *Data > Named ranges* and hover over each named range to check that the green outline includes all of the values in the column. If it doesn’t, click the pencil icon to edit the range.
 
 ##### Date (e.g. *Mar 9*)
 
-Drop-down options are pulled from the *Run Variables* sheet. The drop-downs are generated from a script inside the APPS SCRIPT PROJECT.
+Drop-down options are pulled from the *GCC Variables* sheet. The drop-downs are generated from a script inside the APPS SCRIPT PROJECT.
 
 When a cell is edited in the *Quantity* or *Container* columns, the script automatically updates the non-hidden date drop-downs in that row. This process takes a few seconds and the dropdown must be closed and reopened to show the changes.
 
 If the *Container* type is changed, for example if changing from *3 Buckets* to *1 Tub*, then existing drop-down selections will appear with a red triangle next to them. This indicates that the previously selected options do not exist in the updated drop-down menu. If a collector loads the associated date in the STABLE or DEV APP, the app will break. Other dates will continue to work as expected.
 
-Drop-down options are set in the *Run Variables* sheet. The selected text and background colours are also reflected in the run sheets, and in the mobile app.
+Drop-down options are set in the *GCC Variables* sheet. The selected text and background colours are also reflected in the run sheets, and in the mobile app.
 
 ##### Update drop-downs
 
 In these scenarios:
 
 * After adding a new date to the run sheet
-* After updating the Run Variables sheet in any way
+* After updating the GCC Variables sheet in any way
 * If the wrong options appear in the drop-downs
 
 Please run this action:
 
-* App Help > Inputs (check-boxes and drop-downs) > Refresh date inputs
+* *GCC Help > Edit Named Ranges > Regenerate date inputs (checkboxes and dropdowns)*
 
 Note:
 
@@ -112,7 +114,7 @@ This menu option appears after ~6 seconds. It is generated from a script inside 
 
 If you are unsure whether a known issue has been resolved yet, you can check the Version History:
 
-* App Help > APP NAME app > Version History
+* *GCC Help > View Version History*
 
 ### 4. Be aware of any relevant changes to the app or spreadsheet
 

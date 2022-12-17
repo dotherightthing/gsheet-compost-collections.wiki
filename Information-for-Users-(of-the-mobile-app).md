@@ -12,7 +12,7 @@ This page is mainly for the people doing the collections.
 
 ### 1. Request access
 
-1. Locate the app owner/developer's email address in the SPREADSHEET: `Run Variables` > `NRDeveloperUserEmails`
+1. Locate the `APPS SCRIPT PROJECT EDITORS` list in your organisation's internal documentation
 2. Email the app owner/developer, requesting access to the STABLE APP and providing your `@gmail.com` email address
 3. The app owner/developer will add you to the SPREADSHEET as an *Editor*
 4. The app owner/developer will add you to the associated APPS SCRIPT PROJECT as an *Editor*
@@ -50,7 +50,7 @@ Select “Run A”, and optionally “Run B”
 
 #### 2. Select run extras
 
-If you will be collecting the hire bike, tick the checkbox “HIRE LOCATION pick-up and drop-off”.
+If you will be collecting the hire bike, tick the checkbox with the `EXTRA COLLECTIONS LABEL`.
 
 This adds extra ‘pick-up’ and ‘drop-off’ tasks before and after the selected run(s).
 
