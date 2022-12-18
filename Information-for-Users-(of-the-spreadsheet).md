@@ -64,7 +64,7 @@ For example, a collector collecting the hire bike must also collect one or two t
 
 Check-boxes are added in the same way as drop-down menus:
 
-* *GCC Help > Edit Named Ranges > Regenerate date inputs (checkboxes and dropdowns)*
+* *GCC Help > Edit Collection Inputs > Regenerate Collection Inputs (checkboxes and dropdowns)*
 
 #### Drop-down menus
 
@@ -98,7 +98,7 @@ In these scenarios:
 
 Please run this action:
 
-* *GCC Help > Edit Named Ranges > Regenerate date inputs (checkboxes and dropdowns)*
+* *GCC Help > Edit Collection Inputs > Regenerate Collection Inputs (checkboxes and dropdowns)*
 
 Note:
 

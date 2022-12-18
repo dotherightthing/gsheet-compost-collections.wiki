@@ -63,8 +63,8 @@ Alternatively you can just use the app as a library, within your own app. In tha
 
 ### D. Configure app
 
-1. Open `Main.js`
-2. Edit `gccAppConfig` to suit your project
+1. Open `Config.js`
+2. Edit `saConfig` and `devConfig` to suit your project
 
 ### E. Upload the app files to Apps Script
 
@@ -118,7 +118,7 @@ npx clasp pull
 
 #### Develop
 
-Code execution can be tested by directly calling the serverside functions contained in `Main.js`.
+Code execution can be tested by directly calling the serverside functions contained in `Main` and `Middleware.js`.
 
 This is a great way to get developer-friendly error messages, rather than the user-friendly ones provided in-app.
 
