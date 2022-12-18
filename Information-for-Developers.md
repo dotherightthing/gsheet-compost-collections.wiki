@@ -4,13 +4,15 @@ This page is for the owner/developer of the web app.
 
 * A Github account ([create a free account](https://github.com/join)) with a username
 * Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections/wiki/Domain-specific-settings)
-* Read and write access to the APP REPOSITORY and SPREADSHEET REPOSITORY
+* Read and write access to the app code repository
 
 ## Setup process
 
 ### A. Download the app files
 
-Clone this repository to your local machine
+1. Open the SPREADSHEET
+2. Open *GCC Help > Open Code Repository*
+3. Clone this repository to your local machine
 
 ### B. Create an Apps Script project
 

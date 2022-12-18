@@ -13,10 +13,11 @@ This page is for the person tasked with managing user access to the app.
 
 This will give the added person permission to add Test users to the project (during development).
 
-1. Go to the GCP IAM ADMIN (GCP stands for [Google Cloud](https://developers.google.com/apps-script/guides/cloud-platform-projects) Platform)
-2. Grant Access
-3. Add principal > Enter user's email
-4. Select a role > Editor > Save
+1. Open the SPREADSHEET
+2. Open *GCC Help > Manage Project Permissions in IAM Admin*
+3. Grant Access
+4. Add principal > Enter user's email
+5. Select a role > Editor > Save
 
 ## B) Provide access to a User (of the mobile app or the spreadsheet)
 
