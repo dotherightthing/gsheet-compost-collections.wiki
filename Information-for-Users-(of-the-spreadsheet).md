@@ -134,7 +134,7 @@ Note:
 2. Dates in hidden columns are deliberately ignored to improve performance.
 3. Google Sheets sometimes changes the order of drop-down options. It does this to promote options which closely match the selected one. Updating the drop-down menus will not fix this.
 
-#### App Help
+#### GCC Help
 
 This menu option appears after ~6 seconds. It is generated from a script inside the APPS SCRIPT PROJECT.
 

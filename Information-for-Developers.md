@@ -8,6 +8,34 @@ This page is for the owner/developer of the web app.
 
 ## Setup process
 
+### 1. Set up a Google Cloud Project
+
+This is required to manage access to the app.
+
+### 2. Set up the standalone Apps Script project
+
+This involves deploying the application code for the project.
+
+You can then use this as-is or edit it to meet your needs.
+
+### 3. Create a spreadsheet
+
+The app uses a spreadsheet as its database and for limited configuration.
+
+Specific Named Ranges must be added to demarcate rows and cells for processing by the script.
+
+### 4. Set up the container-bound Apps Script project
+
+This is attached to the spreadsheet.
+
+It loads the standalone Apps Script project as a library.
+
+It is used to configure the standalone application.
+
+It provides a custom spreadsheet menu and access to the Web App.
+
+----
+
 ### A. Download the app files
 
 1. Open the SPREADSHEET
@@ -25,28 +53,24 @@ Application files are stored in this *Github* repository and hosted in *Google A
 
 The web app reads and writes from a Google Sheet. Google Apps Script offers the choice of a 'container-bound' (spreadsheet linked) or 'standalone' project.
 
-This script is authored as a 'standalone' project (created at `script.google.com` rather than via `sheets.google.com`). This facilitates testing across different spreadsheets and allows the project to be reused as an Apps Script library.
+The main script is authored as a 'standalone' project (created at `script.google.com` rather than via `sheets.google.com`). This facilitates testing across different spreadsheets and allows the project to be reused as an Apps Script library.
+
+Additional container-bound scripts are used for configuration purposes.
 
 ### C. Set up Clasp (standalone app)
 
-**NOTE!** This step is only necessary if you will be using the app in standalone mode (for performance reasons or so that you can edit the codebase to suit your own needs).
-Alternatively you can just use the app as a library, within your own app. In that case you will have minimal code to manage so there's little benefit in using Clasp. **TODO** add instructions for this.
-
-**TODO** `npx clasp clone <scriptId>` might also work! (see <https://developers.google.com/apps-script/guides/clasp>)
-
-**NOTE:** it may be that none of this is necessary. I only needed to do it when `clasp push` starting failing but that was due to redundant `super()` calls in my code.
-
-1. Open `.clasp.json`
-2. Set the `scriptId` to the value copied from the *Project Settings* in step B
+1. Enable the Apps Script API: <https://script.google.com/home/usersettings>
+2. In `.clasp.json`, set the `scriptId` to the value copied from the *Project Settings* in step B
 3. Create a GCP project:
-   * Open <https://console.cloud.google.com/cloud-resource-manager?walkthrough_id=resource-manager--create-project> > *Create project*
-     * *Project name*: `Gsheet Compost Collections`
-     * *Project ID* (edit): `gsheet-compost-collections`
-     * Run `npx clasp setting projectId gsheet-compost-collections`
-4. Open <https://console.developers.google.com/apis/credentials/consent?project=gsheet-compost-collections> (Edit app registration: OAuth consent screen)
+   * Open <https://console.cloud.google.com/cloud-resource-manager?walkthrough_id=resource-manager--create-project>
+   * Select *Create project*
+   * *Project name*: `Gsheet Compost Collections`
+   * *Project ID* (edit): `gsheet-compost-collections-2` (`-2` = migrated from company Google account to personal Google account)
+4. In `.clasp.json`, set the `projectId` to the value used in Step 3 (manually or with `npx clasp setting projectId gsheet-compost-collections-2`)
+5. Open <https://console.developers.google.com/apis/credentials/consent?project=gsheet-compost-collections-2> (Edit app registration: OAuth consent screen)
    * *App information*
      * *User Type*: `External` (or `Internal` if that suits you better, see also `Information-for-Administrators.md > App users - share the GCP PROJECT`)
-     * *Application name*: `clasp project` (**TODO**: I think this IS seen by users and should NOT reference Clasp)
+     * *App name*: `Gsheet Compost Collections` (this would be seen by any end user trying to load the library Web App URL directly, for the first time)
      * *User support email*: select your email from the list
      * *App logo*: - (no logo to upload)
    * *App domain*
@@ -55,30 +79,62 @@ Alternatively you can just use the app as a library, within your own app. In tha
      * *Application Terms of Service link*: `https://github.com/dotherightthing/gsheet-compost-collections`
      * *Authorised domains*: `github.com`
    * *Developer contact information*: enter your email
-5. *Project Settings* (cog icon) > *Google Cloud Platform (GCP) Project* > *Change project* > (Enter *GCP project number*) > *Set project* (if you lose your Project number you can retrieve it from <https://console.cloud.google.com/home/dashboard?project=gsheet-compost-collections>)
-6. Open <https://console.cloud.google.com/apis/credentials?project=gsheet-compost-collections> > Create credentials > OAuth client ID
+6. *Project Settings* (cog icon) > *Google Cloud Platform (GCP) Project* > *Change project* > (Enter *GCP project number*) > *Set project* (if you lose your Project number you can retrieve it from <https://console.cloud.google.com/home/dashboard?project=gsheet-compost-collections-2>)
+7. Open <https://console.cloud.google.com/apis/credentials?project=gsheet-compost-collections-2> > Create credentials > OAuth client ID
    * *Application type*: `Desktop App`
    * *Name*: `Gsheet Compost Collections OAuth Client`
    * Download the JSON credentials file to the project directory as `creds.json`
-7. Run `npx clasp login` (this will log you in globally)
-8. Don't run `npx clasp login --creds creds.json`
+8. Run `npx clasp login` (this will log you in globally)
+9. Don't run `npx clasp login --creds creds.json`
 
 ### D. Configure app
 
-1. Open `Config.js`
-2. Edit `saConfig` and `devConfig` to suit your project
+1. Open `src/Config.js`
+2. Edit `saConfig` and `devConfig` to suit your project (especially the `env` section)
 
 ### E. Upload the app files to Apps Script
 
 1. `npm run clasp:push`
 2. At `? Manifest file has been updated. Do you want to push and overwrite? (y/N)` type `y` (Yes)
 
-### F. Deploy the app
+### F. Deploy the standalone app
 
-1. <https://script.google.com/> > Open project > Deploy > Test Deployments > Web app > Copy
-2. Paste the URL into a web browser
-3. At the prompt, click *Review permissions* > click on your account name > scroll down > click Allow
-4. If there is an error, go to <https://script.google.com/> > Open project > Executions > click on the Failed execution
+The main application code is consumed as a library rather than accessed directly from a URL.
+
+Deployment allows new versions to be added to the standalone library.
+
+Container-bound scripts can then choose to load the *development* version of the library (`HEAD`) or a specific deployed version.
+
+#### Initial deployment
+
+The initial deployment must be done from the IDE:
+
+1. Deploy > New deployment
+2. Select type: `Web app`
+3. Description: `Initial deployment`
+4. Execute as: `User accessing the web app`
+5. Who has access: `Only myself`
+6. Deploy
+7. Web app > URL > Copy
+8. Paste the URL into a web browser
+
+#### Subsequent deployments (releases)
+
+Thereafter, deployments can be managed from the commandline:
+
+```sh
+# Update the STABLE BUILD
+npm run publish --gccmessage="VERSION_DESCRIPTION"
+```
+
+This updates and opens the latest STABLE APP.
+
+Then:
+
+1. Open the APPS SCRIPT PROJECT
+2. Open `appsscript.json`
+3. Change `dependencies.libraries.version` to the deployed version (integer)
+4. Save changes
 
 ---
 
@@ -163,9 +219,10 @@ Visual and interactive testing requires viewing the web app.
 
 ```sh
 # EITHER: Update the TEST BUILD then automatically open the web app
-npm run preview
+npm run openPreview
 # OR: Update the TEST BUILD then manually open/refresh the web app
-npm run clasp:push
+# Note! Do not run `npx clasp push` directly, as this bypasses extra steps which the app must perform on push
+npm run push
 ```
 
 This updates and opens the latest DEV APP.
@@ -182,7 +239,7 @@ Thereafter, deployments can be managed from the commandline:
 
 ```sh
 # Update the STABLE BUILD
-npm run publish --krmmessage="VERSION_DESCRIPTION"
+npm run publish --gccmessage="VERSION_DESCRIPTION"
 ```
 
 This updates and opens the latest STABLE APP.

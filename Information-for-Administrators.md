@@ -29,7 +29,7 @@ This will give the added person permission to add Test users to the project (dur
 Note:
 
 * The app reads and writes organisational data, therefore users require permission to edit the spreadsheet in order to access the app.
-* If the spreadsheet is not shared, the user may still be able to view it, but they will not see the drop-down menus or the *App Help* menu item, and the app will not be able to write to it.
+* If the spreadsheet is not shared, the user may still be able to view it, but they will not see the drop-down menus or the *GCC Help* menu item, and the app will not be able to write to it.
 
 ### 2. Share the STABLE APP
 
