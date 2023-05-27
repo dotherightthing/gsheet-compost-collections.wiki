@@ -1,5 +1,3 @@
-# Domain-specific settings
-
 This page is for everyone.
 
 ## Understanding what the placeholders mean for your organisation
