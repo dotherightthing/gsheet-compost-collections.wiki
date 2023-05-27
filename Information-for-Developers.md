@@ -45,11 +45,13 @@ Additional container-bound scripts are used for configuration purposes.
 
 #### 2c. Set up Clasp
 
-Clasp (Command Line Apps Script Projects) allows files to be edited in your *local* IDE (code editor) rather than in the *remote* (web-based) IDE.
+Application code may be edited and deployed using the *Apps Script* project IDE (<https://script.google.com/> > *My Projects* > *Gsheet Search* > *Editor*), which is similar to VSCode.
 
-Clasp is essential for GCC, because the project uses NPM tasks to run additional scripts before running Clasp functions.
+However it is recommended to use a local development environment in conjunction with [Clasp (Command Line Apps Script Projects)](https://github.com/google/clasp), via the NPM scripts. This simplifies some aspects of development, allows the code to be checked into version control (i.e. this repo) and ensures that any changes are packaged correctly (using the NPM scripts to run additional scripts before the `clasp` scripts).
 
-1. Open `.clasp.json`
+This [Medium article about clasp](https://medium.com/geekculture/how-to-write-google-apps-script-code-locally-in-vs-code-and-deploy-it-with-clasp-9a4273e2d018) outlines the benefits of using Clasp.
+
+1. Open `.clasp.json` (the Clasp configuration file)
    * set the `scriptId` to the value copied from the *Project Settings* in *2b. Create an Apps Script project*
    * set the `projectId` to the value used in *1. Set up a Google Cloud Project* (`npx clasp setting projectId YOUR_PROJECT_ID` does the same thing)
 2. Enable the Apps Script API: <https://script.google.com/home/usersettings>
@@ -77,7 +79,7 @@ Clasp is essential for GCC, because the project uses NPM tasks to run additional
 1. `npm run push`
 2. At `? Manifest file has been updated. Do you want to push and overwrite? (y/N)` type `y` (Yes)
 
-### 2e. Deploy the standalone app
+#### 2e. Deploy the standalone app
 
 The main application code is consumed as a library rather than accessed directly from a URL.
 
@@ -87,7 +89,7 @@ Container-bound scripts can then choose to load the *development* version of the
 
 This protects users by allowing them to use an older version of the app library while new features are being developed.
 
-#### Initial deployment
+##### Initial deployment
 
 The initial deployment must be done from the IDE:
 
@@ -98,7 +100,7 @@ The initial deployment must be done from the IDE:
 5. Who has access: `Only myself`
 6. Deploy
 
-#### Subsequent deployments (releases)
+##### Subsequent deployments (releases)
 
 Thereafter, deployments can be managed from the commandline:
 
@@ -109,7 +111,7 @@ npm run publish --gccmessage="VERSION_DESCRIPTION"
 
 This updates and opens the latest STABLE APP (TODO using the old version of the library).
 
-**Then:**
+###### Update the library version used by the container-bound script
 
 1. Open the container-bound Apps Script project (see *4. Set up the container-bound Apps Script project*)
 2. Open `appsscript.json`
@@ -121,11 +123,15 @@ This updates and opens the latest STABLE APP (TODO using the old version of the 
 
 The app uses a spreadsheet as its database and for limited configuration.
 
-#### 3a. Create Named Ranges
+#### 3a. Set the locale
+
+1. *Spreadsheet > Settings > Locale > United Kingdom*
+
+#### 3b. Create Named Ranges
 
 Specific Named Ranges must be added to demarcate rows and cells for processing by the script.
 
-1. TODO - <https://github.com/dotherightthing/gsheet-compost-collections/issues/36>
+1. TODO - <https://github.com/dotherightthing/gsheet-compost-collections/issues/37>
 
 ### 4. Set up the container-bound Apps Script project
 
@@ -139,58 +145,7 @@ It provides a custom spreadsheet menu and access to the Web App.
 
 1. See instructions in <https://github.com/dotherightthing/gsheet-compost-collections/tree/main/demo>
 
-### 5. Deploy the container-bound app
-
-#### Test deployment
-
-1. Deploy > Test deployments > Web app > URL > Copy
-2. Paste the URL into a web browser
-
-#### Versioned deployment
-
-
-
-#### Subsequent deployments (tests)
-
-1. <https://script.google.com/> > Open project > Deploy > Test Deployments > Web app > Copy
-2. Paste the URL into a web browser
-3. At the prompt, click *Review permissions* > click on your account name > scroll down > click Allow
-4. If there is an error, go to <https://script.google.com/> > Open project > Executions > click on the Failed execution
-
-### TODO xXXXX
-
-Configure the container bound script and add youself as a test user - see Information-for-Administrators.md
-
-### TODO xxxcxx
-
-Spreadsheet > Settings > Locale > United Kingdom
----
-
-### Configure development environment
-
-#### Online development
-
-Application code may be edited and deployed using the *Apps Script* project IDE (<https://script.google.com/> > *My Projects* > *Gsheet Search* > *Editor*), which is similar to VSCode.
-
-#### Local development
-
-Alternatively, application code can be cloned to your local development environment using [clasp](https://github.com/google/clasp). This simplifies some aspects of development and allows the code to be checked into version control (i.e. this repo).
-
-This [Medium article about clasp](https://medium.com/geekculture/how-to-write-google-apps-script-code-locally-in-vs-code-and-deploy-it-with-clasp-9a4273e2d018) outlines the benefits of this approach.
-
-To configure the CLASP configuration file:
-
-1. Open `.clasp.json`
-2. Locate the `scriptId` property and change its value to your script ID
-
-Then:
-
-```sh
-npm install
-npx clasp login
-```
-
-### Workflow
+### 5. Workflows
 
 #### Sync
 
@@ -211,7 +166,7 @@ This is a great way to get developer-friendly error messages, rather than the us
 Due to issue [#1](https://github.com/dotherightthing/gsheet-compost-collections/issues/1), this requires jumping over to the online development environment.
 
 ```sh
-npm run editor
+npm run openEditor
 # 'Select function to run' from the dropdown:
 # doGet - tests the template generation
 # Click 'Run'
@@ -232,10 +187,14 @@ A Husky Git Hook triggers the following tasks whenever code is pushed to Github:
 Input handling is tested by running Qunit tests on the latest code (aka the TEST BUILD).
 
 ```sh
-npm run test
+# run frontend tests, with stubs replacing backend inputs
+npm run test:unit
+
+# run backend tests
+npm run test:integration
 ```
 
-Note: Testing on different data sources can be performed by using the app as a library.
+Note: Testing on different data sources can be performed by adding additional spreadsheets, each with their own container-bound Apps Script configuration.
 
 ##### Data
 
@@ -279,28 +238,27 @@ Then:
 3. Change `dependencies.libraries.version` to the deployed version (integer)
 4. Save changes
 
-### Code documentation
+## Code documentation
 
 The [MAN](MAN.md)ual is generated from JSDoc comments in the sourcecode (*Local development* only).
 
-### Data integrity
+## Data integrity
 
 The good functioning of the app is dependent on the structure of the source spreadsheet being maintained.
 
-Brittleness is mitigated somewhat by referencing strings/labels rather than ranges/locations:
+Brittleness is mitigated somewhat by referencing Named Ranges and strings/labels:
 
 * Column headers - Row and column containing header strings
-* Named ranges
 * Run range - e.g. Row containing "MT VIC RUN", down to the row containing "MT COOK RUN"
-* etc
 
-#### Troubleshooting tips
+## Troubleshooting tips
 
 When a test fails to load, or fails to run, or fails unexpectedly, Qunit won't usually offer any useful feedback. In this case:
 
-* run `npm run test` rather than `npx clasp push` once
+* run `npm run test:unit` rather than `npm run push` once
 * check that the tested static method doesn't access `this`
 * check that the test targets the correct testing function (i.e. that the method exists for a particular class)
 * navigate through the app and watch for load error messages
+* open the web browser's developer console and watch for errors there
 * wait a minute then refresh the page
-* run the tests from Apps Script > Gsheet Compost Collections App tests > Editor > Code.gs - then view the Execution log
+* run the tests from *Tests/Integration.gs* - then view the *Executions* log
