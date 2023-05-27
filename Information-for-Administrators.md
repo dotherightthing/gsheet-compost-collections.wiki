@@ -7,7 +7,7 @@ This page is for the person tasked with managing user access to the app.
 * Your organisation's [domain-specific settings](https://github.com/dotherightthing/gsheet-compost-collections-app/wiki/Domain-specific-settings)
 * A `@gmail.com` email address for each user you wish to add
 
-## A) Provide access to another Administrator
+## A. Provide access to another Administrator
 
 ### 1. Share the project's GCP IAM ADMIN
 
@@ -19,7 +19,7 @@ This will give the added person permission to add Test users to the project (dur
 4. Add principal > Enter user's email
 5. Select a role > Editor > Save
 
-## B) Provide access to a User (of the mobile app or the spreadsheet)
+## B. Provide access to a User (of the mobile app or the spreadsheet)
 
 ### 1. Grant edit access to the SPREADSHEET
 
@@ -53,9 +53,10 @@ During development, the app has a status of *testing* rather than *in production
 
 Add a test user:
 
-1. Open the script's GCP OAUTH ADMIN (GCP stands for [Google Cloud](https://developers.google.com/apps-script/guides/cloud-platform-projects) Platform)
-2. *OAuth user cap > Test users > + ADD USERS*
-3. This user is now allowed to access the STABLE version. The DEV version will show a prompt to 'Request access'.
+1. Open SPREADSHEET
+2. *GCC Help > Users > Manage Test Users in OAUTH Admin*
+3. *OAuth user cap > Test users > + ADD USERS*
+4. This user is now allowed to access the STABLE version. The DEV version will show a prompt to 'Request access'.
 
 ### 3. Share the DEV APP (optional)
 
@@ -64,7 +65,7 @@ If a user needs to be able to test new and undeployed app code, they will need a
 1. Open the APPS SCRIPT PROJECT
 2. *Share this project with others > Add people and groups > [Enter email] > Viewer*.
 
-## C) Provide access to a developer
+## C. Provide access to a developer
 
 ### 1. Share the APPS SCRIPT PROJECT with a developer
 

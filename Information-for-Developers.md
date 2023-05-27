@@ -12,37 +12,23 @@ This page is for the owner/developer of the web app.
 
 This is required to manage access to the app.
 
+1. Open <https://console.cloud.google.com/cloud-resource-manager?walkthrough_id=resource-manager--create-project>
+2. Select *Create project*
+3. *Project name*: `Gsheet Compost Collections`
+4. *Project ID* (edit): `gsheet-compost-collections-2` (I use `-2` after migrating from my company Google account to a personal Google account)
+
 ### 2. Set up the standalone Apps Script project
 
-This involves deploying the application code for the project.
+This involves setting up `clasp` then deploying the application code for the project. You can then use this code as-is, or edit it to meet your needs.
 
-You can then use this as-is or edit it to meet your needs.
-
-### 3. Create a spreadsheet
-
-The app uses a spreadsheet as its database and for limited configuration.
-
-Specific Named Ranges must be added to demarcate rows and cells for processing by the script.
-
-### 4. Set up the container-bound Apps Script project
-
-This is attached to the spreadsheet.
-
-It loads the standalone Apps Script project as a library.
-
-It is used to configure the standalone application.
-
-It provides a custom spreadsheet menu and access to the Web App.
-
-----
-
-### A. Download the app files
+#### 2a. Download the app files
 
 1. Open the SPREADSHEET
-2. Open *GCC Help > Open Code Repository*
-3. Clone this repository to your local machine
+2. Open *GCC Help > Code > Open Code Repository*
+3. Clone this repository to your local machine: *Code > Download ZIP*
+4. Open a Terminal > Navigate to the downloaded folder > `npm install`
 
-### B. Create an Apps Script project
+#### 2b. Create an Apps Script project
 
 Application files are stored in this *Github* repository and hosted in *Google Apps Script*.
 
@@ -57,17 +43,17 @@ The main script is authored as a 'standalone' project (created at `script.google
 
 Additional container-bound scripts are used for configuration purposes.
 
-### C. Set up Clasp (standalone app)
+#### 2c. Set up Clasp
 
-1. Enable the Apps Script API: <https://script.google.com/home/usersettings>
-2. In `.clasp.json`, set the `scriptId` to the value copied from the *Project Settings* in step B
-3. Create a GCP project:
-   * Open <https://console.cloud.google.com/cloud-resource-manager?walkthrough_id=resource-manager--create-project>
-   * Select *Create project*
-   * *Project name*: `Gsheet Compost Collections`
-   * *Project ID* (edit): `gsheet-compost-collections-2` (`-2` = migrated from company Google account to personal Google account)
-4. In `.clasp.json`, set the `projectId` to the value used in Step 3 (manually or with `npx clasp setting projectId gsheet-compost-collections-2`)
-5. Open <https://console.developers.google.com/apis/credentials/consent?project=gsheet-compost-collections-2> (Edit app registration: OAuth consent screen)
+Clasp (Command Line Apps Script Projects) allows files to be edited in your *local* IDE (code editor) rather than in the *remote* (web-based) IDE.
+
+Clasp is essential for GCC, because the project uses NPM tasks to run additional scripts before running Clasp functions.
+
+1. Open `.clasp.json`
+   * set the `scriptId` to the value copied from the *Project Settings* in *2b. Create an Apps Script project*
+   * set the `projectId` to the value used in *1. Set up a Google Cloud Project* (`npx clasp setting projectId YOUR_PROJECT_ID` does the same thing)
+2. Enable the Apps Script API: <https://script.google.com/home/usersettings>
+3. Open <https://console.developers.google.com/apis/credentials/consent?project=YOUR_PROJECT_ID> (Edit app registration: OAuth consent screen)
    * *App information*
      * *User Type*: `External` (or `Internal` if that suits you better, see also `Information-for-Administrators.md > App users - share the GCP PROJECT`)
      * *App name*: `Gsheet Compost Collections` (this would be seen by any end user trying to load the library Web App URL directly, for the first time)
@@ -79,31 +65,27 @@ Additional container-bound scripts are used for configuration purposes.
      * *Application Terms of Service link*: `https://github.com/dotherightthing/gsheet-compost-collections`
      * *Authorised domains*: `github.com`
    * *Developer contact information*: enter your email
-6. *Project Settings* (cog icon) > *Google Cloud Platform (GCP) Project* > *Change project* > (Enter *GCP project number*) > *Set project* (if you lose your Project number you can retrieve it from <https://console.cloud.google.com/home/dashboard?project=gsheet-compost-collections-2>)
-7. Open <https://console.cloud.google.com/apis/credentials?project=gsheet-compost-collections-2> > Create credentials > OAuth client ID
+4. *Project Settings* (cog icon) > *Google Cloud Platform (GCP) Project* > *Change project* > (Enter *GCP project number*) > *Set project* (if you lose your Project number you can retrieve it from <https://console.cloud.google.com/home/dashboard?project=YOUR_PROJECT_ID>)
+5. Open <https://console.cloud.google.com/apis/credentials?project=YOUR_PROJECT_ID> > Create credentials > OAuth client ID
    * *Application type*: `Desktop App`
    * *Name*: `Gsheet Compost Collections OAuth Client`
    * Download the JSON credentials file to the project directory as `creds.json`
-8. Run `npx clasp login` (this will log you in globally)
-9. Don't run `npx clasp login --creds creds.json`
+6. Open a Terminal, navigate to the folder downloaded in *2a. Download the app files* then run `npx clasp login` (this will log you in globally - don't run `npx clasp login --creds creds.json`)
 
-### D. Configure app
+#### 2d. Upload the app files to Apps Script
 
-1. Open `src/Config.js`
-2. Edit `saConfig` and `devConfig` to suit your project (especially the `env` section)
-
-### E. Upload the app files to Apps Script
-
-1. `npm run clasp:push`
+1. `npm run push`
 2. At `? Manifest file has been updated. Do you want to push and overwrite? (y/N)` type `y` (Yes)
 
-### F. Deploy the standalone app
+### 2e. Deploy the standalone app
 
 The main application code is consumed as a library rather than accessed directly from a URL.
 
 Deployment allows new versions to be added to the standalone library.
 
-Container-bound scripts can then choose to load the *development* version of the library (`HEAD`) or a specific deployed version.
+Container-bound scripts can then choose to load the *development* version of the library (`HEAD`) or a specific numbered version.
+
+This protects users by allowing them to use an older version of the app library while new features are being developed.
 
 #### Initial deployment
 
@@ -115,8 +97,6 @@ The initial deployment must be done from the IDE:
 4. Execute as: `User accessing the web app`
 5. Who has access: `Only myself`
 6. Deploy
-7. Web app > URL > Copy
-8. Paste the URL into a web browser
 
 #### Subsequent deployments (releases)
 
@@ -127,15 +107,63 @@ Thereafter, deployments can be managed from the commandline:
 npm run publish --gccmessage="VERSION_DESCRIPTION"
 ```
 
-This updates and opens the latest STABLE APP.
+This updates and opens the latest STABLE APP (TODO using the old version of the library).
 
-Then:
+**Then:**
 
-1. Open the APPS SCRIPT PROJECT
+1. Open the container-bound Apps Script project (see *4. Set up the container-bound Apps Script project*)
 2. Open `appsscript.json`
-3. Change `dependencies.libraries.version` to the deployed version (integer)
+3. Change `dependencies.libraries.version` to the deployed library version (integer)
 4. Save changes
+5. Open spreadsheet (see *3. Create a spreadsheet*) > GCC Help > Mobile App > Open STABLE App
 
+### 3. Create a spreadsheet
+
+The app uses a spreadsheet as its database and for limited configuration.
+
+#### 3a. Create Named Ranges
+
+Specific Named Ranges must be added to demarcate rows and cells for processing by the script.
+
+1. TODO - <https://github.com/dotherightthing/gsheet-compost-collections/issues/36>
+
+### 4. Set up the container-bound Apps Script project
+
+This is attached to the spreadsheet.
+
+It loads the standalone Apps Script project as a library.
+
+It is used to configure the standalone application.
+
+It provides a custom spreadsheet menu and access to the Web App.
+
+1. See instructions in <https://github.com/dotherightthing/gsheet-compost-collections/tree/main/demo>
+
+### 5. Deploy the container-bound app
+
+#### Test deployment
+
+1. Deploy > Test deployments > Web app > URL > Copy
+2. Paste the URL into a web browser
+
+#### Versioned deployment
+
+
+
+#### Subsequent deployments (tests)
+
+1. <https://script.google.com/> > Open project > Deploy > Test Deployments > Web app > Copy
+2. Paste the URL into a web browser
+3. At the prompt, click *Review permissions* > click on your account name > scroll down > click Allow
+4. If there is an error, go to <https://script.google.com/> > Open project > Executions > click on the Failed execution
+
+### TODO xXXXX
+
+Configure the container bound script and add youself as a test user - see Information-for-Administrators.md
+
+### TODO xxxcxx
+
+Spreadsheet > Settings > Locale > United Kingdom
 ---
 
 ### Configure development environment
