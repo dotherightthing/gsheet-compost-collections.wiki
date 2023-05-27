@@ -73,6 +73,7 @@ This [Medium article about clasp](https://medium.com/geekculture/how-to-write-go
    * *Name*: `Gsheet Compost Collections OAuth Client`
    * Download the JSON credentials file to the project directory as `creds.json`
 6. Open a Terminal, navigate to the folder downloaded in *2a. Download the app files* then run `npx clasp login` (this will log you in globally - don't run `npx clasp login --creds creds.json`)
+7. Open `package.json` and change `config.headDeploymentId` to the value of *Deploy > Test deployments > Head Deployment ID*
 
 #### 2d. Upload the app files to Apps Script
 
@@ -182,19 +183,24 @@ A Husky Git Hook triggers the following tasks whenever code is pushed to Github:
 2. linting of JavaScript files
 3. rebuild of the JavaScript documentation (MANual)
 
-##### Functions
+##### Frontend Functions
 
 Input handling is tested by running Qunit tests on the latest code (aka the TEST BUILD).
 
 ```sh
 # run frontend tests, with stubs replacing backend inputs
 npm run test:unit
-
-# run backend tests
-npm run test:integration
 ```
 
-Note: Testing on different data sources can be performed by adding additional spreadsheets, each with their own container-bound Apps Script configuration.
+##### Backend Functions
+
+Integration tests can't be run from the standalone app, as these require a data source (spreadsheet) and associated app configuration (Apps Script project).
+
+To run backend tests: Open spreadsheet > *GCC Help > Code > Open Integration Tests*
+
+This will run tests on the latest code (aka the TEST BUILD).
+
+Testing on different data sources can be performed by adding additional spreadsheets, each with their own container-bound Apps Script configuration.
 
 ##### Data
 
@@ -229,9 +235,9 @@ Thereafter, deployments can be managed from the commandline:
 npm run publish --gccmessage="VERSION_DESCRIPTION"
 ```
 
-This updates and opens the latest STABLE APP.
+This removes the QUnitGS2 integration testing dependency, then updates and opens the latest STABLE APP.
 
-Then:
+##### Update References to Published App
 
 1. Open the APPS SCRIPT PROJECT
 2. Open `appsscript.json`
