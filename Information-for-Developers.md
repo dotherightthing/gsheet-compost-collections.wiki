@@ -183,22 +183,16 @@ A Husky Git Hook triggers the following tasks whenever code is pushed to Github:
 2. linting of JavaScript files
 3. rebuild of the JavaScript documentation (MANual)
 
-##### Frontend Functions
+##### Functions
 
-Input handling is tested by running Qunit tests on the latest code (aka the TEST BUILD).
+Tests can't be run from the standalone app, as they require a data source (spreadsheet) and associated app configuration (Apps Script project).
 
-```sh
-# run frontend tests, with stubs replacing backend inputs
-npm run test:unit
-```
+Tests should be run from the spreadsheet menu instead:
 
-##### Backend Functions
+* Frontend tests: *GCC Help > Code > Run Unit Tests*
+* Backend tests: *GCC Help > Code > Run Integration Tests*
 
-Integration tests can't be run from the standalone app, as these require a data source (spreadsheet) and associated app configuration (Apps Script project).
-
-To run backend tests: Open spreadsheet > *GCC Help > Code > Open Integration Tests*
-
-This will run tests on the latest code (aka the TEST BUILD).
+Both will run tests on the latest code (aka the TEST BUILD).
 
 Testing on different data sources can be performed by adding additional spreadsheets, each with their own container-bound Apps Script configuration.
 
@@ -261,7 +255,7 @@ Brittleness is mitigated somewhat by referencing Named Ranges and strings/labels
 
 When a test fails to load, or fails to run, or fails unexpectedly, Qunit won't usually offer any useful feedback. In this case:
 
-* run `npm run test:unit` rather than `npm run push` once
+* run unit and integration tests
 * check that the tested static method doesn't access `this`
 * check that the test targets the correct testing function (i.e. that the method exists for a particular class)
 * navigate through the app and watch for load error messages
