@@ -148,7 +148,7 @@ It provides a custom spreadsheet menu and access to the Web App.
 
 ### 5. Workflows
 
-#### Sync (code)
+#### Sync
 
 Get the latest code from the server, to capture changes from any developers not using the Github repo.
 
@@ -157,61 +157,6 @@ Note: You will need to manually copy the internals of `src/Htmlified` files to t
 ```sh
 npx clasp pull
 ```
-
-#### Sync (data)
-
-The *Kaicycle Run Mobile Mk1 Testsheet* is used during development, to prevent accidental corruption of company data.
-
-##### Sync the Kaicycle Run Mobile Mk1 Testsheet to the Kaicycle Runsheet & Rosters spreadsheet
-
-*Note: Although not necessary from a technical standpoint, Part A is best done by a member of the Kaicycle organisation, so that ownership remains with Kaicycle.*
-
-###### Part A: Create a copy of the master spreadsheet
-
-1. Delete any existing file named *Kaicycle Run Mobile Mk1 Testsheet*
-2. Open [Kaicycle Runsheet & Rosters](https://docs.google.com/spreadsheets/d/1faSY5VH6Ir2Fy4Ee7o1dBNDaqmCppA4lNnj1qPL2K_w/edit?usp=sharing)
-3. File > Make a copy
-   * Name: `Kaicycle Run Mobile Mk1 Testsheet`
-   * Share it with the same people
-   * Copy comments
-4. Shift + click to select all sheets *except* `Burbs/South Runs (WED)`, `North Runs (THU)` and `Run Variables`
-5. Click any of the selected sheets' dropdown arrow and select *Delete* > *OK*
-6. Copy and paste the URL and send to the developer at `dotherightthingnz@gmail.com`
-
-###### Part B: Extract Spreadsheet ID from the spreadsheet copy
-
-1. Take the URL from Part A
-2. Extract the Spreadsheet ID `XXXXX` from the URL: `https://docs.google.com/spreadsheets/d/XXXXX/edit?gid=0#gid=0`
-
-###### Part C: Extract Script ID from the script copy
-
-1. Take the URL from Part A
-2. Extensions > Apps Script > Project Settings > Script ID > Copy
-
-###### Part D: Set up the script copy
-
-1. Take the URL from Part A
-2. Extensions > Apps Script > Libraries
-   * Double-click `KaicycleRunMobileMk1` > Version > `HEAD (Development mode)
-3. Extensions > Apps Script > Triggers > Add Trigger
-   * Choose which function to run: `krmSpreadSheetOnOpen`
-   * Choose which deployment should run: `Head`
-   * Select event source: `From spreadsheet`
-   * Select event type: `On open`
-   * Failure notification settings: `Notify me immediately`
-4. Extensions > Apps Script > Triggers > Add Trigger
-   * Choose which function to run: `krmSpreadSheetOnEdit`
-   * Choose which deployment should run: `Head`
-   * Select event source: `From spreadsheet`
-   * Select event type: `On edit`
-   * Failure notification settings: `Notify me immediately`
-
-###### Part E: Link the spreadsheet and script copies
-
-1. Open [Kaicycle Runsheet & Rosters](https://docs.google.com/spreadsheets/d/1faSY5VH6Ir2Fy4Ee7o1dBNDaqmCppA4lNnj1qPL2K_w/edit?usp=sharing) again (not the copy)
-2. Kaicycle Help > Kaicycle Run Mobile App > Edit Run Variables
-3. `NRTestSpreadsheetId`: replace the existing ID with the extracted Spreadsheet ID from Part B
-4. `NRTestSpreadsheetScriptId`: replace the existing ID with the extracted Script ID from Part C
 
 #### Develop
 
