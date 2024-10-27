@@ -273,6 +273,14 @@ This allows changes to be tested without impacting the STABLE APP.
 
 Note: In the online IDE, this *Web app URL* is accessed under *Test deployments*.
 
+#### Debug
+
+1. Set `appConfig.debug: true` in `Main.js`
+2. Use `console.log` to temporarily output strings and variable values
+3. Or for permanent logging: `const { debug } = KrmCache.settings; if (debug) { console.log('foo'); }`
+4. Open the APPS SCRIPT PROJECT > Click *Executions* > Click on any script execution to view its logs
+5. Or open the DEV APP > Click *DEBUG* in the footer
+
 #### Publish
 
 The initial deployment must be done from the IDE: *Deploy > New deployment*.
